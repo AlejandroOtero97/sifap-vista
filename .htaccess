@@ -1,0 +1,48 @@
+# Seguridad para servidores Apache o LiteSpeed. GitHub Pages lo ignora.
+
+# No mostrar el listado de archivos de las carpetas
+Options -Indexes
+
+# Archivos que no son parte de la página: no se pueden abrir desde afuera
+<FilesMatch "(^\.|\.(sql|py|tpl|md|zip|rar|bak|old|log|ini|env|dump)$)">
+  Require all denied
+</FilesMatch>
+<IfModule mod_alias.c>
+  RedirectMatch 404 "/(\.git|fuentes|promocion)(/|$)"
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Siempre con candado (https)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteCond %{HTTP_HOST} sifap\.com\.ar$ [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+  # Los links de la página vieja (Google, WhatsApp, redes) abren el mismo producto en la nueva
+  RewriteCond %{QUERY_STRING} (?:^|&)id=(\d+)
+  RewriteRule ^producto\.php$ /#producto-%1 [R=301,NE,L,QSD]
+  RewriteRule ^productos?\.php$ /#productos [R=301,NE,L,QSD]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Nadie puede meter la página adentro de otra para engañar a los visitantes
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Los textos viajan comprimidos
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
+
+# Las fotos y videos quedan guardados un mes en el navegador; el resto pregunta siempre si hay algo nuevo
+<IfModule mod_headers.c>
+  <FilesMatch "\.(webp|jpg|png|mp4)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.(html|js|css)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

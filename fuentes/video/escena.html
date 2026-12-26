@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="es"><meta charset="utf-8">
+<style>
+@font-face{font-family:Gab;src:url(npm/gab.woff2)}@font-face{font-family:Red;src:url(npm/red.woff2);font-weight:200 900}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:#000;font-family:Red}
+#todo{position:absolute;inset:0;overflow:hidden;transform-origin:50% 50%}
+.fondo{position:absolute;inset:-60px}
+.f-viejo{background:#c9cdcf}
+.f-nuevo{background:conic-gradient(from 90deg at 1px 1px,#0000 90deg,#ffffff73 0) var(--gx,0) var(--gy,0)/60px 60px,radial-gradient(ellipse at 50% 40%,#eefaff,#8fd6f5 75%,#58bce9)}
+.cam{position:absolute;left:0;top:0;width:1920px;height:1080px;perspective:2600px}
+.marco{position:absolute;left:0;top:0;width:1600px;height:940px;border-radius:16px;overflow:hidden;background:#fff;transform-origin:0 0;will-change:transform}
+.nuevo .marco{box-shadow:0 60px 130px #06334d73,0 0 0 1px #0a3f5a26}.viejo .marco{box-shadow:0 26px 60px #0006}
+.barra{height:40px;background:#e9edef;display:flex;align-items:center;gap:9px;padding:0 18px;font:600 16px Red;color:#59646b}.barra i{width:13px;height:13px;border-radius:50%;background:#b9c1c6}.nuevo .barra{background:#1c2023;color:#c7d2d8}.nuevo .barra i:nth-child(1){background:#ff6058}.nuevo .barra i:nth-child(2){background:#ffc130}.nuevo .barra i:nth-child(3){background:#29cc42}.barra span{margin-left:14px}
+.marco img{display:block;width:1600px;height:900px}
+.cart{position:absolute;left:84px;bottom:74px}.cart .et{display:inline-block;font:700 27px/1 Red;padding:11px 20px 12px;border-radius:8px 8px 0 0}.viejo-c .et{background:#8b9499;color:#fff}.nuevo-c .et{background:#ffc62e;color:#1c2023}
+.cart .tx{overflow:hidden;background:#14181a;color:#fff;padding:20px 34px 24px 26px;border-radius:0 12px 12px 12px;box-shadow:0 20px 50px #0005}.viejo-c .tx{background:#5e676c}
+.cart b{display:block;font:900 74px/1 Gab;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.placa{position:absolute;inset:0;display:grid;place-items:center;text-align:center}.placa b{font:900 190px/.92 Gab;text-transform:uppercase;letter-spacing:-.03em}
+.tel{position:absolute;width:404px;height:858px;border-radius:52px;background:#111;padding:7px;overflow:hidden;box-shadow:0 40px 90px #0007}.tel img{width:390px;height:844px;border-radius:45px;display:block}
+.dato{position:absolute;font:900 60px/1 Gab;text-transform:uppercase;letter-spacing:-.02em}.dato small{display:block;font:600 29px/1.2 Red;text-transform:none;letter-spacing:0;margin-top:9px}.dato em{display:inline-block;font:700 25px/1 Red;font-style:normal;text-transform:none;letter-spacing:0;padding:10px 18px;border-radius:8px;margin-bottom:22px}
+#flash{position:absolute;inset:0;background:#fff;pointer-events:none}
+.muro{position:absolute;left:0;top:0;width:3900px;display:grid;grid-template-columns:repeat(6,640px);gap:12px;transform-origin:0 0}.muro img{width:640px;height:360px;border-radius:10px;display:block}
+.logo{position:absolute;left:660px;top:250px;width:600px}.logo img{position:relative;width:600px;display:block}.ojo{position:absolute;width:138px;height:138px;top:-100px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#fff 55%,#dfe6ea);box-shadow:0 6px 14px #1c202347,inset 0 0 0 2px #1c202326}.ojo::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 74%,#14181a 24%,#0000 25.5%);transform:rotate(var(--r))}
+</style>
+<body><script src="piezas-datos.js"></script><div id="todo"></div><div id="flash"></div>
+<script>
+const T = document.querySelector('#todo'), FL = document.querySelector('#flash');
+const lim = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), sal = t => 1 - (1 - lim(t)) ** 4, sua = t => { t = lim(t); return t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2; }, reb = t => { t = lim(t); return 1 + 2.2 * (t - 1) ** 3 + 1.2 * (t - 1) ** 2; }, pad = n => String(n).padStart(4, '0');
+const LARGO = { n_entrada: 110, n_hero: 240, n_buscar: 105, n_color: 135, n_ficha: 180, n_revista: 135, n_cajon: 75, n_celus: 105, n_arma: 105, n_varios: 16, n_taller: 150, n_foto: 90, n_emp: 390, n_movil: 195, n_lista: 120, n_filtros: 315, n_catalogo: 135, v_home: 165, v_prod: 105, v_ficha: 75, v_emp: 105, v_movil: 195 };
+const cl = (n, i) => `clips/${n}/${pad(lim(i | 0, 0, LARGO[n] - 1))}.jpg`, mini = (n, i) => `mini/${n}/${pad(((i | 0) % LARGO[n]))}.jpg`;
+// Cámara: [cuadro, foco x, foco y, zoom, giro x, giro y, centro y]
+const entre = (K, f) => { let i = 0; while (i < K.length - 1 && K[i + 1][0] <= f) i++; const a = K[i], b = K[i + 1]; if (!b) return a.slice(1); const t = sua((f - a[0]) / (b[0] - a[0])); return a.slice(1).map((v, k) => v + ((b[k + 1] ?? v) - v) * t); };
+function marco(tipo, src, [fx, fy, z, rx = 0, ry = 0, cy = 540], extra = '') {
+  const url = tipo === 'viejo' ? 'www.sifap.com.ar' : 'La nueva web de Sifap';
+  return `<div class="cam ${tipo}"><div class="marco" style="transform:translate(960px,${cy}px) ${extra} rotateX(${rx}deg) rotateY(${ry}deg) scale(${z}) translate(${-fx}px,${-(fy + 40)}px)"><div class="barra"><i></i><i></i><i></i><span>${url}</span></div><img src="${src}"></div></div>`;
+}
+// Cartel: entra con barrido, sale rápido
+function cartel(tipo, texto, f, a, b, etq) {
+  if (f < a || f >= b) return ''; const e = sal((f - a) / 11), s = lim((f - b + 6) / 6), et = etq || (tipo === 'viejo' ? 'Antes' : 'Diseño moderno');
+  return `<div class="cart ${tipo}-c" style="transform:translateX(${-s * s * 900}px)"><div class="et" style="transform:translateY(${(1 - sal((f - a - 3) / 9)) * 50}px);opacity:${lim((f - a - 2) / 4)}">${et}</div><div class="tx" style="clip-path:inset(0 ${(1 - e) * 100}% -60px 0)"><b style="transform:translateY(${(1 - sal((f - a - 3) / 12)) * 90}px)">${texto}</b></div></div>`;
+}
+const gris = f => `<div class="fondo f-viejo"></div>`, cielo = f => `<div class="fondo f-nuevo" style="--gx:${f * .8}px;--gy:${f * .5}px"></div>`;
+const placa = (t, f, fondo, color, giro = 0) => `<div class="fondo" style="background:${fondo}"></div><div class="placa"><b style="color:${color};transform:scale(${(1.35 - .35 * sal(f / 7) + f * .0016)}) rotate(${giro}deg)">${t}</b></div>`;
+
+const pan = n => { n = Math.max(1, Math.round(n)); return n + (n > 1 ? ' pantallas' : ' pantalla'); };
+const E = []; const corre = (x, fin) => x + (fin ? x > 930 : x >= 930) * 180 + (fin ? x > 1305 : x >= 1305) * 120; // lugar para los filtros y el catálogo que abre el producto
+const esc = (a, b, h, o = {}) => E.push({ a: o.tal ? a : corre(a), b: o.tal ? b : corre(b, 1), h, ...o });
+// La vieja se cae de la pantalla cuando llega la nueva
+const vieja = (n, a, b, K, C, vel = 1) => esc(a, b, f => gris(f) + marco('viejo', cl(n, f * vel), entre(K, f)) + C.map(c => cartel('viejo', c[2], f, c[0], c[1])).join(''));
+const nueva = (n, a, b, K, C, o = {}) => esc(a, b, f => {
+  const cae = o.cae && f < 26 ? `<div style="position:absolute;inset:0;transform:translateY(${f * f * 2.4}px) rotate(${f * 1.3}deg)">${marco('viejo', cl(o.cae[0], o.cae[1]), [800, 450, 1.02])}</div>` : '';
+  const c = entre(K, f), en = o.cae ? 1 - reb(f / 13) : 0; if (en) c[2] *= 1 + en * .9;
+  return cielo(f) + marco('nuevo', cl(n, (o.i || 0) + f * (o.vel || 1)), c, en ? `translateY(${-en * 700}px)` : '') + cae + C.map(c => cartel('nuevo', c[2], f, c[0], c[1], c[3])).join('');
+}, o);
+
+vieja('v_home', 0, 165, [[0, 800, 450, 1.02], [165, 800, 470, 1.14]], [[14, 82, 'La web de Sifap, hoy'], [88, 165, 'Entra directo']]);
+esc(165, 195, f => placa('Cumplió.', f, '#c9cdcf', '#5e676c'));
+esc(195, 240, f => placa('Y ahora da<br>un salto.', f, '#14181a', '#fff'));
+esc(240, 360, f => `<img src="${cl('n_entrada', f)}" style="position:absolute;width:1920px;height:1080px;transform:scale(${1.5 - .5 * sua(f / 34) + (f > 60 ? .16 * sua((f - 60) / 60) : 0)});transform-origin:${f > 60 ? '66% 42%' : '50% 50%'}">` + cartel('nuevo', 'Te recibe con onda', f, 16, 116), { golpe: 1 });
+nueva('n_hero', 360, 600, [[0, 800, 450, 1.2], [16, 800, 450, 1.05, 4, -10], [57, 800, 440, 1.12, 2, -5], [62, 1120, 380, 1.5, 0, 9], [117, 1080, 380, 1.38, 0, 5], [122, 1130, 330, 2.05], [177, 1130, 340, 1.75], [182, 1180, 390, 1.6, 0, -9], [239, 1000, 420, 1.25, 0, -4]], [[14, 112, 'Una portada que se mueve'], [122, 178, 'Los ojos te siguen'], [186, 238, 'Cada producto, protagonista']]);
+vieja('v_prod', 600, 690, [[0, 800, 450, 1.02], [90, 800, 450, 1.1]], [[8, 90, '503 productos en 56 páginas']], 1.16);
+nueva('n_buscar', 690, 795, [[0, 800, 450, 1.02], [14, 800, 450, 1.02], [30, 800, 210, 1.9], [104, 800, 250, 1.75]], [[16, 104, 'Escribís y aparece']], { cae: ['v_prod', 104], golpe: 1 });
+nueva('n_filtros', 795, 1110, [[0, 800, 450, 1.08], [12, 640, 270, 1.35], [56, 660, 270, 1.4], [70, 560, 300, 1.45], [82, 800, 450, 1.06], [96, 480, 520, 1.7], [110, 480, 520, 1.7], [120, 800, 450, 1.08], [136, 1230, 560, 1.75], [150, 1230, 560, 1.75], [160, 1130, 600, 1.35], [174, 1230, 560, 1.7], [190, 1100, 600, 1.35], [206, 640, 560, 1.2], [222, 480, 740, 1.7], [240, 520, 640, 1.45], [258, 480, 660, 1.7], [272, 560, 600, 1.45], [288, 700, 520, 1.2], [314, 800, 470, 1.1]], [[6, 72, 'Cada rubro, en el menú'], [78, 116, 'Filtrás por categoría'], [122, 192, 'Ordenás: nuevos o A a Z'], [200, 242, 'Por tipo de producto'], [254, 314, 'Y también por color']], { tal: 1 });
+nueva('n_catalogo', 1485, 1605, [[0, 800, 450, 1.3], [16, 800, 450, 1.15], [42, 1075, 385, 4], [61, 1075, 380, 4.4], [62, 800, 450, 1], [72, 800, 450, 1.08], [90, 800, 450, 1.1], [119, 900, 440, 1.3]], [[6, 61, 'Tocás el producto', 'El catálogo'], [66, 119, 'Y se abre su ficha', 'El catálogo']], { tal: 1 });
+vieja('v_ficha', 930, 990, [[0, 800, 450, 1.02], [60, 800, 430, 1.12]], [[6, 60, 'La ficha, hasta hoy']]);
+nueva('n_ficha', 990, 1170, [[0, 800, 450, 1.02], [16, 800, 450, 1.04], [46, 420, 480, 1.4, 0, 10], [62, 1120, 470, 2.1, 0, -5], [98, 1130, 480, 2.0, 0, 3], [116, 1250, 560, 2.15], [156, 1250, 560, 2.05], [179, 800, 450, 1.05]], [[14, 54, 'Una ficha de verdad'], [58, 104, 'La compartís con un toque'], [108, 179, 'Código de barras para copiar']], { cae: ['v_ficha', 60], golpe: 1 });
+nueva('n_revista', 1170, 1305, [[0, 800, 450, 1.25, 0, 0], [40, 800, 470, 1.12, 12, -12], [90, 800, 450, 1.3, 6, 10], [134, 800, 450, 1.5]], [[8, 134, 'El catálogo se hojea']]);
+esc(1305, 1500, f => {
+  const e = sal(f / 16), e2 = sal((f - 6) / 16), sc = f > 28 ? lim((f - 28) / 140) : 0;
+  return cielo(f) + `<div class="fondo f-viejo" style="clip-path:polygon(0 0,${50 + 2}% 0,${50 - 4}% 100%,0 100%)"></div>
+  <div class="tel" style="left:510px;top:${111 + (1 - e) * 1000}px;transform:rotate(-2deg)"><img src="${cl('v_movil', f)}"></div><div class="tel" style="left:1010px;top:${111 - (1 - e2) * 1100}px;transform:rotate(2deg) scale(1.04)"><img src="${cl('n_movil', f)}"></div>
+  <div class="dato" style="left:90px;top:300px;width:400px;color:#4a5358;opacity:${lim((f - 14) / 8)}"><em style="background:#8b9499;color:#fff">Antes</em><br>${pan(23 * sc)}<small>para llegar al final</small><br>9,3 MB<small>para abrir la portada</small></div>
+  <div class="dato" style="left:1490px;top:300px;width:400px;color:#14181a;opacity:${lim((f - 20) / 8)}"><em style="background:#ffc62e">Diseño moderno</em><br>${pan(6 * sc)}<small>y todo a mano</small><br>Menos<br>de 2 MB<small>cinco veces más liviana</small></div>`;
+}, { golpe: 1 });
+nueva('n_celus', 1500, 1590, [[0, 800, 450, 1.15], [20, 800, 450, 1.08, 0, -8], [89, 1120, 420, 1.55, 0, 6]], [[8, 89, 'Los videos, protagonistas']]);
+nueva('n_cajon', 1590, 1650, [[0, 800, 500, 1.4], [16, 800, 470, 1.12, 8, 0], [59, 800, 470, 1.22, 2, 0]], [[6, 59, 'Un cajón de sorpresas']]);
+vieja('v_emp', 1650, 1740, [[0, 800, 450, 1.02], [90, 800, 450, 1.12]], [[8, 90, 'La empresa, hasta hoy']], 1.16);
+nueva('n_emp', 1740, 2130, [[0, 800, 450, 1.02], [18, 800, 450, 1.05], [36, 800, 560, 1.4], [82, 800, 600, 1.3], [104, 800, 500, 1.3], [128, 800, 470, 1.12, 0, -7], [152, 800, 450, 1.3], [178, 700, 450, 1.2, 0, 8], [198, 800, 450, 1.3], [222, 900, 450, 1.2, 0, -8], [244, 800, 450, 1.3], [264, 700, 450, 1.2, 0, 6], [292, 800, 450, 1.08], [340, 640, 560, 1.4], [389, 800, 470, 1.14]], [[16, 84, 'La historia se dibuja sola'], [108, 200, 'Un solo alambre'], [204, 284, 'De la pluma al clip'], [302, 389, 'Y un imán que junta clips']], { cae: ['v_emp', 104], golpe: 1 });
+esc(2130, 2160, f => placa('Y esto es', f, '#fff', '#14181a'));
+esc(2160, 2190, f => placa('totalmente<br>nuevo.', f, '#14181a', '#ffc62e'));
+nueva('n_arma', 2190, 2280, [[0, 1190, 430, 2.3], [40, 1190, 440, 1.7], [89, 1190, 400, 1.9]], [[10, 89, 'Un juego con tus productos', 'El taller de Sifap']], { golpe: 1 });
+// Cada pieza sale de su producto y termina en el muñequito
+const PACKS = [[789, 'pom', 'Tus pompones'], [785, 'pipa', 'Tus limpia pipas'], [786, 'ojo', 'Tus ojitos'], [75, 'palo', 'Tus palitos'], [751, 'disco', 'Tus lentejuelones']], MED = { 789: [330, 716], 785: [176, 788], 786: [468, 788], 75: [254, 476], 751: [566, 620] }, PASO = 45;
+esc(2280, 2565, f => {
+  const n = Math.min(4, f / PASO | 0), fin = f - 5 * PASO, cx = 960, cy = 36, Z = 1.0; let h = cielo(f);
+  // Productos: el que entra va grande y después pasa a la fila
+  const todos = sal(fin / 14);
+  PACKS.forEach(([id], k) => {
+    const g = f - k * PASO; if (g < 0) return; const [w, a] = MED[id], e = reb(g / 13), q = sua((g - 36) / 14) , tira = g > 12 && g < 30 ? Math.sin(g * 1.9) * 2.2 : 0;
+    const gr = 560 / a, ch = 132 / Math.max(a, w * 1.1), x0 = 610, y0 = 420, x1 = 120, y1 = 100 + k * 172, fz = 300 / Math.max(a, w), fx = [200, 420, 680, 330, 690][k], fy = [215, 215, 215, 610, 610][k], m = (v0, v1, v2) => { const v = v0 + (v1 - v0) * (k < 4 ? q : 0); return v + (v2 - v) * todos; }, z = m(gr, ch, fz), x = m(x0, x1, fx), y = m(y0, y1, fy) + (1 - e) * 900;
+    h += `<div style="position:absolute;left:${x}px;top:${y}px;width:0;height:0"><div style="position:absolute;transform:translate(-50%,-50%) rotate(${(1 - q) * -5 + tira * (1 - todos)}deg) scale(${z});background:#fff;border-radius:${22 / z}px;padding:${(26 - 12 * q) / z}px;box-shadow:0 ${22 / z}px ${50 / z}px #06334d59"><img src="img/packs/${id}.png" style="display:block;width:${w}px;height:${a}px"></div></div>`;
+  });
+  const salto = fin > 0 ? -Math.abs(Math.sin(fin / 30 * Math.PI)) * 60 * Math.max(0, 1 - fin / 70) : 0;
+  h += `<div style="position:absolute;left:${cx + 90}px;top:${900 - 0}px;width:760px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#06334d55,#06334d00);opacity:${sal((f - 20) / 20)}"></div>`;
+  const cu = {}; let H = '';
+  PIEZAS.forEach((p, j) => {
+    const k = PACKS.findIndex(q => q[1] === p.t), o = cu[p.t] = (cu[p.t] ?? -1) + 1, g = f - k * PASO - 13 - o * (p.t === 'pipa' ? 1.2 : 2.2); if (g < 0) return;
+    const t = lim(g / 15), q = 1 - (1 - t) ** 3, x1 = cx + p.x * Z, y1 = cy + p.y * Z + salto, x0 = 610 - p.w / 2, y0 = 460 - p.h / 2, x = x0 + (x1 - x0) * q, y = y0 + (y1 - y0) * q - Math.sin(q * Math.PI) * 190, b = g > 15 ? 1 + Math.sin((g - 15) * .7) * .09 * Math.max(0, 1 - (g - 15) / 14) : .35 + .65 * q;
+    H += `<img src="${p.d}" style="position:absolute;left:${x}px;top:${y}px;width:${p.w * Z}px;height:${p.h * Z}px;transform:rotate(${(1 - q) * (j % 2 ? 200 : -200)}deg) scale(${b})">`;
+  });
+  h += H + (fin < 0 ? cartel('nuevo', PACKS[n][2], f - n * PASO, 3, PASO, 'Armá esto con') : cartel('nuevo', 'Hecho con tus productos', fin, 0, 60, 'Todo sale de tu catálogo'));
+  return h;
+}, { golpe: 1 });
+esc(2565, 2655, f => { const k = Math.min(11, f / 7.5 | 0), g = f - k * 7.5; return cielo(f) + marco('nuevo', cl('n_varios', [0, 1, 5, 3, 4, 11, 13, 8, 15, 12, 14, 9][k]), [1190, 430, 1.85 + .16 * (1 - sal(g / 6)), 0, 0]) + cartel('nuevo', 'Cada vez, uno nuevo', f, 4, 89, 'Siempre con tus productos'); });
+nueva('n_taller', 2655, 2805, [[0, 800, 450, 1.15], [22, 860, 320, 1.6], [42, 420, 470, 1.6], [90, 420, 450, 1.75], [149, 390, 440, 1.6]], [[8, 149, 'Cada cliente arma el suyo', 'El taller de Sifap']]);
+nueva('n_lista', 2805, 2925, [[0, 700, 450, 1.35], [34, 800, 430, 1.1], [58, 620, 480, 1.3], [68, 800, 450, 1.08], [119, 800, 430, 1.2]], [[8, 66, 'Le muestra qué usó', 'El taller de Sifap'], [70, 119, 'Y lo lleva al producto', 'El taller de Sifap']]);
+nueva('n_foto', 2925, 3015, [[0, 390, 440, 1.6], [16, 800, 450, 1.3], [40, 800, 470, 1.75], [89, 800, 470, 1.95]], [[16, 89, 'Lo comparte con tu logo', 'El taller de Sifap']]);
+esc(3015, 3045, f => placa('Juegan.', f, '#ffc62e', '#14181a'));
+esc(3045, 3075, f => placa('Comparten.', f, '#fff', '#14181a'));
+esc(3075, 3135, f => placa('Y tu marca<br>va con ellos.', f, '#14181a', '#ffc62e'));
+const MURO = ['n_hero', 'n_buscar', 'n_varios', 'n_emp', 'n_revista', 'n_celus', 'n_color', 'n_arma', 'n_ficha', 'n_taller', 'n_cajon', 'n_foto', 'n_emp', 'n_revista', 'n_taller', 'n_hero', 'n_varios', 'n_ficha', 'n_varios', 'n_celus', 'n_entrada', 'n_color', 'n_arma', 'n_emp'], DES = [70, 20, 0, 340, 60, 30, 100, 60, 130, 60, 30, 50, 60, 10, 110, 130, 3, 70, 6, 60, 20, 40, 20, 220];
+esc(3135, 3255, f => {
+  const [x, y, z, r] = entre([[0, 1630, 920, 2.6, 0], [34, 1630, 800, 1.35, -4], [119, 1950, 738, .56, -6]], f), D = [['503', 'productos con su ficha'], ['86', 'páginas para hojear'], ['16', 'colores para filtrar'], ['1', 'juego con tu marca']], k = Math.min(3, f / 30 | 0), g = f - k * 30;
+  return `<div class="fondo" style="background:#14181a"></div><div class="muro" style="transform:translate(960px,540px) rotate(${r}deg) scale(${z}) translate(${-x}px,${-y}px)">${MURO.map((n, i) => `<img src="${mini(n, n === 'n_varios' ? DES[i] : DES[i] + f)}">`).join('')}</div><div class="fondo" style="background:radial-gradient(#0b1013b0,#0b101366)"></div><div class="placa"><div style="transform:scale(${1.25 - .25 * sal(g / 7)});opacity:${lim(g / 3)}"><b style="color:#ffc62e;font-size:330px;display:block;line-height:.85">${D[k][0]}</b><b style="color:#fff;font-size:84px;letter-spacing:-.01em">${D[k][1]}</b></div></div>`;
+}, { golpe: 1 });
+esc(3255, 3405, f => { const e = reb(f / 16), o = reb((f - 10) / 12), g = f * 11, t = (s, a) => `transform:translateY(${(1 - sal((f - a) / 14)) * 70}px);opacity:${lim((f - a) / 8)}`;
+  return cielo(f) + `<div class="logo" style="transform:translateY(${(1 - e) * -500}px)"><i class="ojo" style="left:172px;--r:${g}deg;transform:translateY(${(1 - o) * 120}px)"></i><i class="ojo" style="left:306px;--r:${-g + 40}deg;transform:translateY(${(1 - o) * 120}px)"></i><img src="img/sifap.webp"></div><div class="placa" style="inset:690px 0 0;align-content:start;gap:18px"><b style="font-size:112px;color:#14181a;${t(0, 26)}">Nunca dejes de crear.</b><span style="font:600 42px Red;color:#0a4f73;${t(0, 40)}">La nueva web de Sifap</span></div>`; }, { golpe: 1 });
+window.TOTAL = 3705;
+window.dibuja = async F => {
+  const s = E.find(s => F >= s.a && F < s.b), f = F - s.a; T.innerHTML = s.h(f);
+  // Golpe: destello y sacudón cuando llega la nueva
+  const g = s.golpe ? Math.max(0, 1 - f / 9) : 0; FL.style.opacity = s.golpe ? Math.max(0, .95 - f / 6) : Math.max(0, .3 - f / 9) * (F ? 1 : 0); FL.style.background = '#fff';
+  const c = F > 3675 ? (F - 3675) / 30 : 0; T.style.opacity = 1 - c; if (F < 8) T.style.opacity = F / 8;
+  T.style.transform = g ? `translate(${Math.sin(f * 2.9) * 22 * g}px,${Math.cos(f * 3.7) * 18 * g}px) scale(${1 + .03 * g})` : '';
+  await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready;
+};
+</script></body></html>

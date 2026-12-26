@@ -15,9 +15,6 @@
   }
   addEventListener('pointerdown', salir); addEventListener('keydown', salir);
 
-  // PRUEBA: botón "Test pantalla de carga" (js/app.js). Borrar antes de publicar.
-  window.verEntrada = () => { mostrar(); if (location.hash && location.hash !== '#inicio') location.hash = '#inicio'; scrollTo({ top: 0, behavior: 'instant' }); };
-
   let vista = false;
   try { vista = !!sessionStorage.getItem('sifap-entrada'); sessionStorage.setItem('sifap-entrada', '1'); } catch {}
   if (!vista && ['', '#', '#inicio'].includes(location.hash) && !matchMedia('(prefers-reduced-motion:reduce)').matches) mostrar();

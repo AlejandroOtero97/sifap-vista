@@ -191,7 +191,7 @@ function ir(primera) {
     if (clic) clic.style.viewTransitionName = '';
     scrollTo({ top: y, behavior: 'instant' });
     if (!primera) $('#main').focus({ preventScroll: true });
-    document.title = (id && POR_ID.get(id)?.n || (vista === 'productos' ? $('#cat-titulo').textContent : { catalogos: 'Catálogos', empresa: 'Empresa', taller: 'El taller' }[vista])) ? `${id && POR_ID.get(id)?.n || (vista === 'productos' ? $('#cat-titulo').textContent : { catalogos: 'Catálogos', empresa: 'Empresa', taller: 'El taller' }[vista])} | Sifap` : 'Sifap web nueva';
+    document.title = (id && POR_ID.get(id)?.n || (vista === 'productos' ? $('#cat-titulo').textContent : { catalogos: 'Catálogos', empresa: 'Empresa', taller: 'El taller' }[vista])) ? `${id && POR_ID.get(id)?.n || (vista === 'productos' ? $('#cat-titulo').textContent : { catalogos: 'Catálogos', empresa: 'Empresa', taller: 'El taller' }[vista])} | Sifap` : 'Sifap: librería, arte y oficina';
     marcarNav(rev ? 'catalogos' : vista === 'taller' ? 'taller' : h); document.body.dataset.v = vista; document.body.classList.remove('buscando'); ponerPistas();
   };
   if (!primera && !quieto && document.startViewTransition && !document.hidden) {
@@ -215,12 +215,10 @@ try { $('#aviso').hidden = localStorage.aviso === 'dic26'; } catch {}
 /* ---------- Menú con desplegables ---------- */
 const famDe = id => { const m = {}; for (const p of TODOS) if (p.r.includes(id)) m[p.f] = (m[p.f] || 0) + 1; return Object.keys(m).filter(f => m[f] > 2).sort((a, b) => m[b] - m[a]).slice(0, 12).sort((a, b) => a.localeCompare(b, 'es')); };
 $('#menu').innerHTML = `<div class="g"><a href="#nuevos">Novedades</a></div>` + RUBROS.map(r => `<div class="g"><a href="#${r.ruta}">${r.n}</a><button class="ico" aria-label="Ver tipos de ${r.n.toLowerCase()}" aria-expanded="false"><svg><use href="#i-abajo"/></svg></button><div class="panel"><div><p>${r.n}</p><ul>${famDe(r.id).map(f => `<li><a href="#familia-${slug(f)}">${f}</a></li>`).join('')}</ul><a class="todo" href="#${r.ruta}">Ver todo ${r.n.toLowerCase()}</a></div><img src="img/marca/${r.img}.webp" alt="" loading="lazy" style="object-position:${r.pos}"></div></div>`).join('')
-  + `<div class="g"><a href="#catalogos">Catálogos</a></div><div class="g oro"><a href="#taller">El taller<i class="globo">Nuevo</i><span class="estrellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a></div><div class="g"><a href="#empresa">Empresa</a></div><div class="g solo"><a href="https://clientes.sifap.com.ar/" target="_blank" rel="noopener">Portal clientes</a></div><div class="g solo"><button class="prueba" data-prueba>Test pantalla de carga</button></div><div class="g solo"><div class="redes" data-redes></div></div>`;
+  + `<div class="g"><a href="#catalogos">Catálogos</a></div><div class="g oro"><a href="#taller">El taller<i class="globo">Nuevo</i><span class="estrellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a></div><div class="g"><a href="#empresa">Empresa</a></div><div class="g solo"><a href="https://clientes.sifap.com.ar/" target="_blank" rel="noopener">Portal clientes</a></div><div class="g solo"><div class="redes" data-redes></div></div>`;
 // Redes: van arriba, en el menú del celular y en el pie
 const REDES = [['Facebook', 'https://www.facebook.com/SifapArgentina'], ['YouTube', 'https://www.youtube.com/channel/UCmLhmV9EVlHPyrdpNQeRlSA'], ['Instagram', 'https://www.instagram.com/sifap.argentina/'], ['TikTok', 'https://www.tiktok.com/@sifapargentina']];
 $$('[data-redes]').forEach(e => e.innerHTML = REDES.map(([n, u]) => `<a class="${n.toLowerCase()}" href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg><use href="#i-${n.toLowerCase()}"/></svg><span>${n}</span></a>`).join(''));
-// PRUEBA: repite la pantalla de carga. Borrar antes de publicar (esta línea, los dos botones "data-prueba" y .prueba en el CSS)
-$$('[data-prueba]').forEach(b => b.onclick = () => { cerrarMenu(); verEntrada(); });
 $('#menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const a = b.parentElement.classList.toggle('ver'); b.setAttribute('aria-expanded', a); } if (e.target.closest('a')) { cerrarMenu(); $('#menu').classList.add('cerrado'); setTimeout(() => $('#menu').classList.remove('cerrado'), 500); } });
 
 /* ---------- Portada ---------- */

@@ -302,14 +302,9 @@ body[data-v=taller] .flota,body[data-v=taller]:not(.buscando) .busca{display:non
   .imanes{padding-bottom:210px;min-height:0}.invita{padding-block:64px 90px}
 }
 @media(min-width:1021px){#abrir-busqueda{display:none}}
-/* PRUEBA: botón para repetir la pantalla de carga. Borrar antes de publicar */
-.prueba{min-height:38px;padding:0 12px;border:1.5px dashed #8a959b;border-radius:6px;background:#fff;font-weight:600;font-size:14px;white-space:nowrap}.prueba:hover{background:var(--fondo)}.g>.prueba{margin:14px 0}body>.prueba{position:fixed;left:16px;bottom:16px;z-index:25}
-@media(max-width:1020px){body>.prueba{display:none}}
 /* Redes */
 .redes{display:flex;align-items:center}.redes a{display:inline-grid;place-items:center;width:38px;height:44px;color:var(--negro);text-decoration:none;transition:color .15s,translate .15s}.redes svg{width:21px;height:21px}.redes span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fila>.redes{margin-left:auto}
 @media(hover:hover){.redes a:hover{translate:0 -2px}.redes .facebook:hover{color:#1877f2}.redes .youtube:hover{color:#f00}.redes .instagram:hover{color:#d62976}.redes .tiktok:hover{color:#0a8f8a}}
 .redes.con-nombre{flex-direction:column;align-items:flex-start}.con-nombre a{display:inline-flex;gap:10px;width:auto;height:auto;padding:6px 0}.con-nombre span{position:static;width:auto;height:auto;clip-path:none}
 @media(min-width:1021px) and (max-width:1240px){.fila>.redes a{width:30px}.redes+.ico+.portal{margin-left:4px}}
 @media(max-width:1020px){.fila>.redes{display:none}.g>.redes{margin:10px 0 10px -10px}.g .redes a{width:50px;height:50px}.g .redes svg{width:26px;height:26px}}
-
-[data-prueba]{display:none!important}

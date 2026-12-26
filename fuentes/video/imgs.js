@@ -1,0 +1,14 @@
+const { chromium } = require('/opt/node22/lib/node_modules/playwright');
+const P = [['1-portada', 'La portada', 'v_home/0010', 'n_hero/0030'], ['2-productos', 'Los productos', 'v_prod/0012', 'n_color/0085'], ['3-ficha', 'La ficha', 'v_ficha/0010', 'n_ficha/0070'], ['4-empresa', 'La empresa', 'v_emp/0010', 'n_emp/0345']];
+const css = `*{margin:0;box-sizing:border-box}body{width:1600px;height:1800px;position:relative;overflow:hidden;font-family:Red;background:conic-gradient(from 90deg at 1px 1px,#0000 90deg,#ffffff73 0) 0 0/60px 60px,radial-gradient(ellipse at 50% 70%,#eefaff,#8fd6f5 75%,#58bce9)}@font-face{font-family:Gab;src:url(npm/gab.woff2)}@font-face{font-family:Red;src:url(npm/red.woff2);font-weight:200 900}
+.g{position:absolute;inset:0;background:#c3c8cb;clip-path:polygon(0 0,100% 0,100% 40%,0 47%)}.m{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 34px 80px #06334d66}.m img{display:block;width:100%}.b{height:34px;background:#1c2023;display:flex;gap:8px;align-items:center;padding-left:15px}.b i{width:12px;height:12px;border-radius:50%;background:#ff6058}.b i+i{background:#ffc130}.b i+i+i{background:#29cc42}.v .b{background:#e9edef}.v .b i{background:#b9c1c6}
+.r{position:absolute;font:900 92px/1 Gab;text-transform:uppercase;letter-spacing:-.02em;padding:16px 32px 22px;border-radius:12px;white-space:nowrap}.a{background:#5e676c;color:#fff}.d{background:#ffc62e;color:#14181a}`;
+(async () => {
+  const b = await chromium.launch({ args: ['--allow-file-access-from-files'] }), p = await b.newPage({ viewport: { width: 1600, height: 1800 } }); await p.goto('file:///home/user/video/escena.html');
+  const saca = async (n, h) => { await p.evaluate(async h => { document.head.innerHTML = `<style>${h[0]}</style>`; document.body.innerHTML = h[1]; await Promise.all([...document.images].map(i => i.decode())); await document.fonts.ready; }, [css, h]); await p.screenshot({ path: `/mnt/project-files/video/antes-y-despues-${n}.jpg`, type: 'jpeg', quality: 91 }); };
+  const bar = '<div class="b"><i></i><i></i><i></i></div>';
+  for (const [n, , v, w] of P) await saca(n, `<div class="g"></div><div class="m v" style="left:300px;top:70px;width:1100px">${bar}<img src="clips/${v}.jpg"></div><div class="m" style="left:70px;top:830px;width:1460px">${bar}<img src="clips/${w}.jpg"></div><div class="r a" style="left:70px;top:110px">Antes</div><div class="r d" style="left:110px;top:750px">Diseño moderno</div>`);
+  const tel = (s, x) => `<div class="m" style="left:${x}px;top:330px;width:640px;border-radius:78px;border:12px solid #111;background:#111"><img src="clips/${s}.jpg" style="border-radius:66px"></div>`;
+  await saca('5-celular', `<div class="g" style="clip-path:polygon(0 0,53% 0,47% 100%,0 100%)"></div>${tel('v_movil/0008', 90)}${tel('n_movil/0008', 870)}<div class="r a" style="left:90px;top:120px">Antes</div><div class="r d" style="right:60px;top:120px;font-size:84px">Diseño moderno</div>`);
+  await b.close();
+})();

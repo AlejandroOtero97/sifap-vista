@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta name="description" content="">
+    <meta name="author" content="">
+    <link rel="icon" href="favicon.png">
+
+    <title>SIFAP S.A.</title>
+	  
+    <!-- normalize-reset CSS -->
+    <link href="css/reset.css" rel="stylesheet">
+
+    <!-- Bootstrap core CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom styles for this template -->
+    <link href="carousel.css" rel="stylesheet">
+
+    <!-- Added CSS from Blayout20.php -->
+    <link href="css/animate.css" rel="stylesheet">
+    <link href="Bstilesifap25.css" rel="stylesheet"> <!-- Assuming Bstilesifap25.css is in the same directory or accessible path -->
+    <!-- Fonts -->
+	<link href="https://fonts.googleapis.com/css?family=Abel" rel="stylesheet">  
+    <!-- Poppins Font para el Footer -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom social icons -->
+    <script src="https://kit.fontawesome.com/2c8ed889bb.js" crossorigin="anonymous"></script>
+    <!-- Fallback CSS for FontAwesome (loads icons even if kit script fails) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+	  
+	<style>
+	body {
+		background-color: #ffffff !important; /* Force background to white */
+	}
+	.mark, mark {
+    padding: .2em !important;
+    background-color: #007bfa75 !important;
+    color: #ffffff  !important;
+		}
+	/* #contacto h2 {font-size: .7rem;} */ /* Kept commented as in original empresa.html context */
+	 @media only screen and (max-width: 768px) {
+	#sectionimg {
+		height: 250px;
+		}
+	#index_MP {display: none;}
+	#index_MP_movil {display: block;}
+    }
+
+    @media only screen and (min-width: 769px) {
+	#index_MP {display: block;}
+	#index_MP_movil {display: none;}	
+    }
+
+    /* Styles copied from Blayout20.php for the new navbar */
+    .navbar {
+        position: sticky !important; /* Or fixed-top if that was the original intent from Blayout20.php's class */
+        top: 0 !important;
+        width: 100% !important;
+        z-index: 1030 !important;
+        box-shadow: 0 10px 30px 0 rgba(138, 155, 165, 0.75);
+        border-bottom: 1px solid white;
+        padding: 0px !important;
+    }
+    .navbar-brand {
+        display: flex;
+        align-items: center;
+    }
+    .navbar-brand img {
+        transition: all 0.3s ease;
+    }
+    a.navbar-brand img:hover {
+        transform: scale(1.05);
+    }
+    .bg-dark { /* This will override Bootstrap's default .bg-dark for the navbar */
+      background-color: #3f3f3f !important; 
+        padding: 0px 0 !important;
+    }
+    .navbar-dark .navbar-nav .nav-link {
+        color: rgba(255, 255, 255, 0.88);
+        font-family: 'Abel', sans-serif;
+        font-size: 1.4rem;
+        font-weight: 700;
+        padding: 9px 40px 12px 13px;
+    }
+    .navbar-dark .navbar-nav .nav-link:focus, .navbar-dark .navbar-nav .nav-link:hover {
+        color: rgba(0, 0, 0, 0.75);
+    }
+    #social {
+        padding: 0px;	
+        /* z-index: 2000; */ /* z-index on navbar itself should be enough */
+        /* display: inline-flex; -- Replaced by d-flex on the element itself */
+    }
+
+    /* Modified Social Media Icons - Remove gray background */
+    #social .fa-stack-2x {
+        color: transparent; /* Changed from #009cff to transparent to remove the background */
+    }
+    
+    #social .fa-stack-1x {
+        color: white; /* Changed from fa-inverse class to direct white color */
+    }
+    
+    #social a:hover .fa-stack-1x {
+        color: rgba(0, 0, 0, 0.75); /* Darken icon on hover to match navbar links */
+        transition: color 0.3s ease;
+    }
+    
+    /* Remove the previous hover invert effect since we're using direct color change */
+    #social a span.fa-stack.fa-lg i.fa-stack-1x.fa-inverse:hover {
+        filter: none;
+    }
+
+    /* Simple social-link styles (same fixes applied elsewhere) */
+    .social-nav { display: inline-flex; align-items: center; gap: 6px; }
+    .social-nav .nav-item { list-style: none; }
+    .social-link{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        padding:4px 6px;
+        border-radius:4px;
+        background: transparent;
+        color: #ffffff !important;
+        margin:0 6px;
+        font-size:14px;
+        text-decoration:none;
+    }
+    .social-link i{ pointer-events:none; font-size:16px; line-height:1; }
+    .social-link:hover{ background:transparent; color: #009cff !important; transform:translateY(-2px); transition:all .18s ease; }
+
+    @media (max-width: 768px) {
+        .social-link{ padding:3px 5px; font-size:13px; }
+        .social-link i{ font-size:14px; }
+    }
+    @media (max-width: 480px) {
+        .social-link{ padding:2px 4px; margin:0 4px; }
+        .social-link i{ font-size:13px; }
+    }
+
+    /* Mobile spacing fixes */
+    @media (max-width: 767.98px) {
+        .navbar-collapse { margin-top: 12px !important; }
+        .navbar-collapse .social-nav { margin-top: 6px !important; }
+        #social { margin-top: 6px !important; }
+    }
+
+    /* Enhanced Mobile Navbar Styles */
+    @media (max-width: 767.98px) {
+        .navbar-toggler {
+            margin-left: auto; /* Changed from margin-left: 15px to auto */
+            margin-right: 15px; /* Added right margin */
+            border: none;
+            outline: none;
+            padding: 0.25rem 0.5rem;
+            order: 2; /* Added to ensure toggler appears on right side */
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        .navbar-toggler-icon {
+            width: 1.5em;
+            height: 1.5em;
+        }
+        
+        .bg-dark {
+            padding: 5px 0 !important;
+        }
+        
+        .navbar-dark .navbar-nav .nav-link {
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+        
+        .navbar-dark .navbar-nav .nav-item:last-child .nav-link {
+            border-bottom: none;
+        }
+        
+        .navbar-brand {
+            margin-left: 15px; /* Changed from auto to 15px */
+            margin-right: auto;
+        }
+        
+        .navbar-brand img {
+            height: 50px;
+        }
+        
+        #social {
+            margin-top: 10px;
+            padding-bottom: 10px;
+            justify-content: center;
+        }
+        
+        #social a {
+            margin: 0 8px;
+        }
+        
+        /* Ensure the navbar expands full width when collapsed */
+        .navbar-collapse {
+            margin-top: 5px;
+            padding: 10px 0;
+        }
+    }
+
+    /* Navbar Centering Styles from Blayout20.php */
+    .navbar-centered-content {
+        /* Uses Bootstrap classes: d-flex align-items-center mx-auto */
+    }
+
+    @media (max-width: 767.98px) { /* Mobile styles for centered navbar content */
+        .navbar-collapse.show .navbar-centered-content, 
+        .navbar-collapse.collapsing .navbar-centered-content { 
+            flex-direction: column;
+            align-items: center; 
+        }
+        .navbar-centered-content .navbar-nav {
+            flex-direction: column;
+            align-items: center; 
+            width: 100%;
+            text-align: center;
+        }
+        .navbar-centered-content .navbar-nav .nav-item {
+            margin-bottom: 0.5rem;
+        }
+        .navbar-centered-content .navbar-brand {
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .navbar-centered-content #social {
+            justify-content: center;
+            margin-top: 0.5rem;
+            margin-left: 0; 
+        }
+        .navbar-centered-content #social a {
+            margin: 0 5px; 
+        }
+    }
+
+    @media (min-width: 768px) { /* Desktop styles for centered navbar */
+        .navbar-centered-content {
+            /* d-flex align-items-center mx-auto handles layout */
+        }
+        .navbar-centered-content .navbar-nav {
+            flex-direction: row; 
+        }
+        .navbar-centered-content #social {
+            margin-left: 15px; 
+        }
+        .navbar-centered-content #social a {
+            margin-right: 5px; 
+        }
+        .navbar-centered-content #social a:last-child {
+            margin-right: 0;
+        }
+    }
+    /* End Navbar Centering Styles */
+
+    /* Styles for the new footer from Blayout20.php */
+    .sifap-footer {
+      background: linear-gradient(120deg, #2c3e50 0%, #1a1a2e 100%);
+      color: #ffffff;
+      padding: 60px 0 40px;
+      font-family: 'Poppins', sans-serif;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sifap-footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #fc466b 0%, #3f5efb 100%);
+    }
+
+    .sifap-footer h2 {
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+      text-align: left; /* Override global center alignment for footer h2 */
+    }
+
+    .sifap-footer p {
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .contact-section { /* Class used within the footer */
+      padding: 25px;
+    }
+
+    .form-container {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .whatsapp-container {
+      text-align: center;
+    }
+
+    .whatsapp-icon-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 22px;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.35);
+    }
+
+    .whatsapp-container h3 {
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .whatsapp-container p {
+      max-width: 340px;
+      margin: 0 auto 26px;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #25D366;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-3px);
+      background: #1ebe5b;
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      color: white;
+      text-decoration: none;
+    }
+
+    .sifap-form input,
+    .sifap-form textarea {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 15px;
+      background-color: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    .sifap-form input::placeholder,
+    .sifap-form textarea::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    .sifap-form input:focus,
+    .sifap-form textarea:focus {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      outline: none;
+    }
+
+    .gradient-btn {
+      background: linear-gradient(90deg, #fc466b 0%, #3f5efb 100%);
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gradient-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .gradient-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50px;
+      background: linear-gradient(90deg, #3f5efb 0%, #fc466b 100%);
+      z-index: -1;
+      transition: opacity 0.3s ease;
+      opacity: 0;
+    }
+
+    .gradient-btn:hover::after {
+      opacity: 1;
+    }
+
+    .info-box {
+      background-color: rgba(255, 255, 255, 0.03);
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .info-box i {
+      font-size: 1.5rem;
+      margin-right: 15px;
+      color: #3f5efb;
+    }
+
+    .copyright {
+      text-align: center;
+      padding-top: 40px;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Footer specific media queries from Blayout20.php */
+    @media (max-width: 991.98px) {
+      .sifap-footer {
+        padding: 40px 0 30px;
+      }
+      .contact-info-container { /* Ensure this class is used in your footer HTML if needed */
+        margin-top: 40px;
+      }
+    }
+
+    @media (max-width: 767.98px) { /* Combined with existing mobile styles */
+        /* ... other mobile styles ... */
+        .form-container, 
+        .info-box {
+          padding: 20px 15px;
+        }
+        .sifap-footer,
+            #contacto-footer.sifap-footer {
+                font-size: 1rem !important;
+            }
+            #contacto-footer.sifap-footer h2 {
+                font-size: 1.1rem !important;
+            }
+            #contacto-footer.sifap-footer .sifap-form input,
+            #contacto-footer.sifap-footer .sifap-form textarea {
+                font-size: 1rem !important;
+            }
+            #contacto-footer.sifap-footer .info-box {
+                font-size: 1rem !important;
+            }
+    }
+	html, body {
+		overflow-x: hidden !important;
+		width: 100vw;
+		max-width: 100vw;
+	}
+	@media (max-width: 767.98px) {
+		html, body {
+			overflow-x: hidden !important;
+			width: 100vw !important;
+			max-width: 100vw !important;
+		}
+		body > *,
+		#principal_productos,
+		.container,
+		.row,
+		.col-12,
+		.col-lg-6,
+		.col-md-12,
+		.col-lg-12 {
+			max-width: 100vw !important;
+			box-sizing: border-box;
+			overflow-x: hidden !important;
+		}
+		.form-container, 
+		.info-box {
+			padding: 20px 15px;
+		}
+		.sifap-footer,
+		#contacto-footer.sifap-footer {
+			font-size: 1rem !important;
+		}
+		#contacto-footer.sifap-footer h2 {
+			font-size: 1.1rem !important;
+		}
+		#contacto-footer.sifap-footer .sifap-form input,
+		#contacto-footer.sifap-footer .sifap-form textarea {
+			font-size: 1rem !important;
+		}
+		#contacto-footer.sifap-footer .info-box {
+			font-size: 1rem !important;
+		}
+	}
+	/* --- INICIO: estilos del botón portal-clientes-btn (copiados de index.html) --- */
+.portal-clientes-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+    .portal-clientes-btn:hover {
+        transform: scale(1.1);
+        text-decoration: none;
+    }
+
+    .portal-clientes-btn img {
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    /* Desktop - imagen más grande */
+    @media (min-width: 768px) {
+        .portal-clientes-btn {
+            margin-left: 20px;
+        }
+        
+        .portal-clientes-btn img {
+            width: 70px;
+            height: auto;
+        }
+    }
+
+    /* Mobile - ajustes para el botón */
+    @media (max-width: 767.98px) {
+        .portal-clientes-btn {
+            margin-right: 10px;
+            order: 1; /* Para posicionarlo antes del burger menu */
+        }
+        
+        .portal-clientes-btn img {
+            width: 60px;
+            height: auto;
+        }
+        
+        .navbar-toggler {
+            order: 2; /* Para que el burger menu vaya después */
+            margin-right: 15px;
+        }
+        
+        .navbar-brand {
+            order: 0; /* Para que el logo vaya primero */
+        }
+    }
+
+    .portal-clientes-btn img {
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-8px); }
+        60% { transform: translateY(-4px); }
+    }
+    /* --- FIN: estilos del botón portal-clientes-btn --- */
+	
+	@media (max-width: 767.98px) {
+      .navbar .container-fluid.d-flex {
+          position: relative;
+      }
+      .portal-clientes-btn.d-md-none {
+          position: absolute;
+          left: 50%;
+          top: 5px;
+          transform: translateX(-50%);
+          z-index: 1042;
+          margin: 0 !important;
+      }
+      .navbar-toggler {
+          position: absolute;
+          right: 10px;
+          top: 8px;
+          z-index: 1043;
+      }
+      /* Ajuste para evitar que el menú colapsado tape el botón */
+      .navbar-collapse {
+          padding-top: 0 !important;
+      }
+  }
+i {
+    font-size: 20px;
+}
+	  </style>
+  </head>
+  <body>
+
+    <!-- Updated navbar with logo on left and toggle on right for mobile -->
+    <nav class="navbar navbar-expand-md navbar-dark fixed-top bg-dark">
+        <div class="container-fluid d-flex">
+            <!-- Logo on mobile - ahora posicionado a la izquierda -->
+            <div class="d-md-none navbar-brand">
+                <a href="http://www.sifap.com.ar/" style="padding: 0;">
+                    <img src="img/logo_sifap2021.gif" style="width: auto; height: 60px;" alt="SIFAP"/>
+                </a>
+            </div>
+            <!-- Botón Portal Clientes en mobile (centrado absoluto, fuera del collapse) -->
+            <a href="https://clientes.sifap.com.ar/" class="portal-clientes-btn d-md-none">
+                <img src="img/LogoFinal.png" alt="Portal Clientes" />
+            </a>
+            <!-- Toggler for mobile - ahora posicionado a la derecha -->
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                <!-- Inline SVG hamburger icon to ensure visibility -->
+                <svg width="28" height="24" viewBox="0 0 28 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                    <path d="M2 3h24M2 12h24M2 21h24" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Collapsible content -->
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <!-- Centering container for all nav elements -->
+                <div class="navbar-centered-content d-flex align-items-center mx-auto">
+                    <!-- Left navigation items -->
+                                    <a class="navbar-brand d-none d-md-block" href="http://www.sifap.com.ar/">
+                    <img src="img/logo_sifap2021.gif" alt="SIFAP" style="height: 80px;">
+                </a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link" href="productos.php">PRODUCTOS</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="catalogo.html">CATALOGO</a>
+                        </li>
+                    </ul>
+                    <!-- Logo en el medio - visible solo en desktop -->
+
+                    <!-- Right navigation items -->
+                    <ul class="navbar-nav align-items-center">
+                        <li class="nav-item">
+                            <a class="nav-link" href="empresa.html">EMPRESA</a>
+                        </li>
+                        <li class="nav-item">
+                            <div id="social" class="d-flex align-items-center social-nav">
+                                <a class="nav-link social-link" href="https://www.facebook.com/SifapArgentina" target="_blank" aria-label="Facebook">
+                                    <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                </a>
+                                <a class="nav-link social-link" href="https://www.youtube.com/channel/UCmLhmV9EVlHPyrdpNQeRlSA" target="_blank" aria-label="YouTube">
+                                    <i class="fab fa-youtube" aria-hidden="true"></i>
+                                </a>
+                                <a class="nav-link social-link" href="https://www.instagram.com/sifap.argentina/" target="_blank" aria-label="Instagram">
+                                    <i class="fab fa-instagram" aria-hidden="true"></i>
+                                </a>
+                                <a class="nav-link social-link" href="https://www.tiktok.com/@sifapargentina" target="_blank" aria-label="TikTok">
+                                    <i class="fab fa-tiktok" aria-hidden="true"></i>
+                                </a>
+                            </div>
+                        </li>
+                        <!-- Botón Portal Clientes en desktop (a la derecha) -->
+                        <li class="nav-item d-none d-md-flex align-items-center">
+                            <a href="https://clientes.sifap.com.ar/" class="portal-clientes-btn">
+                                <img src="img/LogoFinal.png" alt="Portal Clientes" />
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+	  
+      <section style="width: 100%">
+        <div class="row featurette" id="oficina" style="width: 100%; margin: 0px;background: white;">
+          <div class="col-md-6" style="padding: 0px; background-image: url(img/section_oficinab.jpg); background-size: cover; background-position: center;" id="sectionimg"></div>
+          <div class="col-md-6" style="padding: 25px; margin-top: 10%; margin-bottom: 10%; background: #FFFFFF;">
+            <h2 class="featurette-heading">EMPRESA</h2>
+            <p class="lead">Fundada en 1940 bajo el nombre de SIFAP S.H. (Sociedad Industrial Fabricante Argentina de Plumas). Iniciando su produccion de plumas para estilográficas, producto que hasta ese entonces era importado. Con el correr de los años comienza a diversificar su producción, sumando distintos tipos de lapiceras estilográficas, chinches y hasta algunos juguetes. Año tras año, se ha ido completando la línea de insumos de oficina, haciendola una de las marcas icono dentro de los escritorios de todos los argentinos. Prueba de esto es que somos la única fábrica en el país de Clips metálicos, forrados y plásticos. Actualmente la empresa elabora y comercializa clips en todas las variedades y tamaños, chinches, aprieta papeles, placas porta blocks, binder clips, alfileres y muchos otros productos de librería, que la convierten en empresa líder en el rubro.
+			<br><br>
+			A partir de fines de los 90, con la empresa en pleno crecimiento sostenido, SIFAP comienza a incursionar en una linea orientada a las aulas y colegios, iniciando así la fabricación y comercializacion de aros metálicos para carpeta, arcilla, papel glasé, etiquetas escolares, ojalillos, reglas, escuadras, temperas sólida, acuarelas, mezcladores para tempera, pinceles y muchos más añadiendo año tras año nuevos productos. Siempre siguiendo los estándares más altos de calidad y ofreciendo productos competitivos a nivel mundial.</p> 
+			<br>
+				<div align="center" style="padding: 25px; background: #FFFFFF;">
+					<hr>
+					<h2 style="text-shadow: 0px 1px 4px grey;">Newsletter</h2>
+					<br>
+					<p class="lead">Reciba semanalmente todas las novedades de nuestra empresa en su email<br>Productos destacados, nuevos lanzamientos, ofertas y mucho más..</p>
+					<a class="btn btn-lg btn-primary" href="https://www.getrevue.co/profile/sifap_ok" target="_blank">Suscribase</a>
+					<hr>					
+				</div>
+		  </div>
+        </div>
+      </section>
+
+      <section style="width: 100%; background: #d8e0e6" id="mercadopago">
+		  <img id="index_MP" src="img/MERCADO-PAGO-1_banner.jpg" style="width: 100%; height: auto;"/>
+		  <img id="index_MP_movil" src="img/MP-1_banner_movil.jpg" style="width: 100%; height: auto;"/>
+        <div class="row featurette" id="educacion" style="width: 100%; margin: 0px;">
+          <div class="col-md-6" style="padding: 25px; text-align: right; background:  #d8e0e6;">
+            <h1 class="featurette-heading">AHORA TAMBIEN PODES USAR MERCADO PAGO</h1>
+				<br>
+            <p class="lead"><h2>¿Como pago con Mercado Pago?</h2><br>
+			  <img src="img/MERCADO-PAGO_QR2B.jpg" style="width: 100%; height: auto;"/>
+				<a target="_blank" href="https://www.mercadopago.com.ar/ayuda/como-pagar-proveedores_4557">INSTRUCTIVO ONLINE MP</a> - <a target="_blank" href="http://www.sifap.com.ar/Pago_Proveedores_MP.pdf">INSTRUCTIVO EN PDF</a>
+				<br>
+				O consultanos directamente. </p>
+          </div>
+          <div class="col-md-6" style="padding: 0px; background-image: url(img/MP2.jpg); background-size: cover; background-position: center;" id="sectionimg"></div>
+        </div>
+      </section>
+	  
+    <main role="main">
+      <!-- Marketing messaging and featurettes
+      ================================================== -->
+      <!-- Wrap the rest of the page in another container to center all the content. -->
+
+      <div class="container marketing">
+		  <br>
+        <!-- Three columns of text below the carousel -->
+        <div class="row" style="text-align: center">
+        </div><!-- /.row -->
+		<br>
+        <div class="row">
+		<h1 id="legales">LEGALES</h1>
+			<br>
+          <div class="col-lg-12">
+		    <h2 class="featurette-heading">PRIVACIDAD <span class="text-muted">- Web</span></h2>
+			  <p class="lead"> SIFAP S.A. agradece su interés por nuestros productos y su visita a la página Web. Su privacidad es importante para nosotros, señalándole que mientras visite nuestro sitio Web no se le solicitará nos facilite sus datos e información personales. Usted es libre de darnos y/o facilitarnos información, la cual - si Ud. decide hacerlo - será tratada confidencialmente de acuerdo con los términos acordados y la legislación aplicable.
+				  <br>
+			  SIFAP S.A. respeta su intimidad y la esfera personal.
+				  <br>
+			  Además nuestra política de protección de datos cumple con los Códigos de Conducta definidos y aplicados por SIFAP S.A.
+				  <br>
+			  Los sitios SIFAP S.A. de Web pueden incluir, sin embargo, vinculaciones a otros sitios de Web que no son cubiertos por esta declaración de privacidad. Ante cualquier duda pongase en contacto.
+			  </p>
+          </div>
+        </div>
+	
+        <div class="row">
+          <div class="col-lg-12">
+		    <h2 class="featurette-heading">CONDICIONES DE USO <span class="text-muted">- Web</span></h2>
+			  <p class="lead"> El uso de la Página Web se realizará bajo la única y exclusiva responsabilidad del usuario. <br>
+				  A partir del acceso al Sitio de SIFAP, al visitante se le atribuye la condición de usuario, aceptando sin reserva las condiciones respecto a los servicios y contendidos en el mismo. <br> 
+				  La marca SIFAP, perteneciente a SIFAP S.A., y las correspondientes marcas gráficas se encuentran debidamente registradas, quedando prohibida su reproducción o uso sin la autorización de su titular. <br> 
+				  A.- El ingreso al Sitio constituye su consentimiento a utilizar sus servicios sin contravenir la legislación vigente, quedando prohibido darle un uso que pueda perjudicar tanto al Sitio como a terceros. <br>
+				  B.- Queda prohibida la distribución y/o modificación del contenido de la Página que no cuente con la autorización de su titular. No se podrá utilizar la Página para fin comercial distinto de los permitidos legalmente, reservándose el Sitio el derecho a denegar el acceso a usuarios que incumplan estas condiciones. <br>
+				  C.- La Página podrá modificar sin previo aviso su diseño y contenido, reservándose el derecho de suspender y/o terminar la prestación del servicio en cualquier momento. <br>
+				  D.- Este Sitio de internet podrá proveer conexiones o referencias a otros sitios originados de otras compañías, no teniendo este Sitio responsabilidad alguna por el contenido de esos otros sitios y/o por cualquier perjuicio o daño causados por los respectivos contenidos.<br>
+				  E.- No se permite la reproducción de servicios / contenidos, ni inclusión de manifestaciones falsas o incorrectas y/o logotipo y/o signo que pertenezca a esta Página. <br>
+				  F.- En el caso de que cualquier usuario o un tercero considere que se ha producido una violación de su derecho de propiedad por la introducción de un determinado contenido en la Página, deberá notificar dicha circunstancia al Sitio indicando datos personales y acreditando sus derechos presuntamente infringidos. <br>
+				  G.- La Sitio no se hace responsable de los perjuicios que pudieran causar el contenido y/o la falta disponibilidad y/o funcionamiento de la Página Web. En particular, existencia de virus, programas maliciosos o lesivos en los contenidos y/o el uso ilícito y/o difusión por parte de los usuarios de los servicios y contenidos. <br>
+				  H.- La Página se ajusta a lo establecido por Ley 25.326, respecto a datos que obtenga de sus usuarios. PAVIR no recogerá ninguna información personal sobre el usuario que no sea voluntariamente proporcionada por él. El remitente de cualquier comunicación a este Sitio será responsable por el contenido e información contenida en ella, incluyendo su veracidad y precisión.<br>
+				  I.- Las Condiciones de la Página se regirá por la Legislación Argentina, sometiéndose a la Jurisdicción de los Tribunales del Departamento Judicial de Mercedes, renunciando a cualquier otro fuero y/o Jurisdicción.- <br>
+				  Ante cualquier duda pongase en contacto.
+			  </p>
+          </div>
+        </div>
+		  
+        <div class="row">
+          <div class="col-lg-12">
+		    <h2 class="featurette-heading">TEMPERA SOLIDA <span class="text-muted">- Cualidades</span></h2>
+			  <p class="lead"> Las cualidades destacadas de la Tempera Solida SIFAP, descrita en la Web y en nuestras piezas impresas informamos que:<br>
+				  A.- Su no toxicidad esta probada por el fabricante (<a href="Solid_Poster_Paint_certificate.pdf" target="_blank">ver certificado adjunto</a>), pero no recomendamos que sea ingerido ni puesto en piel, por tanto advertimos en su packaging con la leyenda: "No llevar a la boca"<br>
+				  B.- Acorde a pruebas de laboratorio, no mancha, pero no garantizamos que si se aplica mucho material pueda ser removido en su totalidad. En ellos también influye el tipo de tela y jabón quita manchas usado al momento de lavar.<br>
+				  C.- Acorde a pruebas de laboratorio, una unidad de Tempera Solida, rinde tanto como un frasco de tempera tradicional por doscientos mililitros o veinticinco pomos de tempera tradicional por ocho mililitros. Hay que tener en cuenta que estos datos desprenden de pruebas de laboratorio controladas y en el uso diario va variar dependiendo de como se usen los materiales, cuanto desperdicio quede de la tempera tradicional después de cada pintura y el buen uso de la Tempera Solida.  <br>
+			  </p>
+          </div>
+        </div>
+		  
+        <div class="row">
+          <div class="col-lg-12">
+		    <h2 class="featurette-heading">CONCURSO <span class="text-muted">- FACEBOOK E INSTAGRAM</span></h2>
+			  <p class="lead"> <b>1.- Compañía organizadora</b><br>
+				  La empresa SIFAP S.A. con domicilio social en Mendoza 4840 con CP 1431 CABA, organiza un CONCURSO denominado SORTEO 02-2020<br>
+                    <b>2.- Desvinculación con respecto a Facebook</b><br>
+                    Facebook no patrocina, avala ni administra de modo alguno esta promoción, ni está asociado a ella. El usuario se desvincula totalmente de Facebook y es consciente de que está proporcionando su información la empresa SIFAP S.A. y no a Facebook. La información que proporcione se utilizará para gestionar la participación del concursante/ para comunicarle el premio.<br>
+                    <b>3.- Objeto y mecánica del concurso.</b><br>
+                    Concurso sin obligación de compra, participaran todos los usuarios de Facebook e instagram que hayan comentado el posteo y sigan las cuentas. Se puede participar más de una vez. Serán seleccionados 2 usuarios al azar para ganar. <br>
+                    La participación en el Concurso supone la cesión y autorización expresa de todos los derechos de propiedad intelectual y de imagen sobre las participaciones, de forma que el participante cede a la empresa SIFAP S.A. los derechos de explotación de naturaleza intelectual, industrial y/o de imagen que pudieran corresponderle o derivar de las participaciones enviadas para participar en el Concurso.<br>
+                    <b>4.- Duración y Ámbito</b><br>
+                    La actividad se desarrollará en zona geográfica de la República Argentina. Desde el 20/02/2020 al 05/03/2020<br>
+                    <b>5.-Requisitos para participar</b><br>
+                    Podrán participar en la Promoción:<br>
+                    –  Todas las personas físicas mayores de 18 años con residencia en Argentina que  sean fans de la página oficial de Instagram <i>@sifap_sa</i> Facebook <i>@SifapArgentina</i> y que cuenten con un perfil de usuario real en Facebook.<br>
+                    <b>6.- Selección del ganador/ ganadores, suplentes, comunicación y entrega.</b><br>
+                    Las participaciones totales serán procesadas de forma aleatoria por la aplicación Web https://www.random.org/ .<br>
+                    se comunicará el nombre del ganador en la fan page de Facebook e Instagram de SIFAP S.A. una vez finalizada la promoción. Si el ganador no se pone en contacto con la empresa en un plazo de 5 días hábiles o éste renunciara al premio, se procederá a retener el premio como VACANTE, Perdiendo su derecho a reclamar el premio.<br>
+                    El ganador deberá retirar por sus propios medios el premio en el domicilio de la empresa SIFAP S.A.<br>
+                    <b>7.- Premios</b><br>
+                    Los premios constan de 2 kits. Con los siguientes productos:<br>
+                    - 1x Tempera solida x6 Clasica<br>
+                    - 1x Tempera solida x6 Metalica<br>
+                    - 1x Tempera solida x6 Fluo<br>
+                    - 2x Brillantina con Formas<br>
+                    - 1x Brillantina Gibre<br>
+                    - 2x  Etiquetas escolares<br>
+                    - 1x Arcilla<br>
+                    - 1x Acuarela X 12 con Pincel<br>
+                    <br>
+                    <b>8.- Reservas y limitaciones</b><br>
+                    Se entenderá, a título enunciativo pero no limitativo, que se produce fraude, cuando se detecta el supuesto uso de aplicaciones independientes al Website; la realización de un abuso de consultas al servidor y todos aquellos comportamientos que puedan resultar aparentemente abusivos y/o malintencionados.<br>
+                    La constatación de cualquiera de estas circunstancias durante el concurso supondrá la descalificación automática del concurso así como la pérdida del premio si se le hubiere otorgado.<br>
+                    la empresa SIFAP S.A. queda eximida de cualquier responsabilidad en el supuesto de existir algún error en los datos facilitados por los propios agraciados que impidiera su identificación.<br>
+                    Igualmente no se responsabiliza de las posibles pérdidas, deterioros, robos o cualquier otra circunstancia imputable a correos que puedan afectar al envío de los premios.<br>
+                    la empresa SIFAP S.A. se reserva el derecho de emprender acciones judiciales contra aquellas personas que realicen cualquier tipo de acto susceptible de ser considerado manipulación o falsificación del concurso.<br>
+                    la empresa SIFAP S.A. excluye cualquier responsabilidad por daños y perjuicios de toda naturaleza que puedan deberse a la falta temporal de disponibilidad o de continuidad del funcionamiento de los servicios mediante los que se participa en la promoción, a la defraudación de la utilidad que los usuarios hubieren podido atribuir a los mismos, y en particular, aunque no de modo exclusivo, a los fallos en el acceso a las distintas páginas y envíos de respuestas de participación a través de Internet.<br>
+                    la empresa SIFAP S.A. se reserva el derecho a efectuar cambios que redunden en el buen fin del concurso cuando concurra causa justa o motivos de fuerza mayor que impidan llevarla a término en la forma en que recogen las presentes bases.<br>
+                    la empresa SIFAP S.A. se reserva el derecho a aplazar o ampliar el período del concurso, así como la facultad de interpretar las presentes bases legales.<br>
+                    Asimismo, la empresa organizadora quedará exenta de toda responsabilidad si concurriere alguno de los casos señalados, así como de cualquier responsabilidad por los daños y perjuicios que pudiesen ocasionarse durante el disfrute del premio.<br>
+                    <b>9.- Protección de datos</b><br>
+                    Los datos suministrados por los participantes serán tratados confidencialmente y recopilados en un fichero automatizado de datos de carácter personal, siendo la empresa SIFAP S.A. titular y responsable de dicho fichero, con domicilio social en Mendoza 4840 cuya finalidad será la gestión del presente sorteo ( y envío de información comercial que pudiera ser de su interés)<br>
+                    la empresa SIFAP S.A. garantiza el cumplimiento íntegro de la Ley Orgánica 15/1999, de 13 de diciembre de Protección de Datos de Carácter Personal en el tratamiento de los datos personales recogidos en el presente CONCURSO, en especial por lo que se refiere a la atención del ejercicio de los derechos de información, acceso, rectificación, oposición y cancelación de datos personales de los concursantes.<br>
+                    <b>10.- Aceptación de las bases.</b><br>
+                    La simple participación en el concurso implica la aceptación de las presentes Bases, por lo que la manifestación en el sentido de no aceptación de la totalidad o parte de las mismas implicará la exclusión del participante y como consecuencia de ello, la empresa SIFAP S.A. quedará liberada del cumplimiento de la obligación contraída con dicho participante.<br>
+			  </p>
+          </div>
+        </div>
+      </div>		  
+		  
+      <!-- FOOTER -->
+      <!-- Old footer removed -->
+    </main>
+
+    <!-- New Footer from Blayout20.php -->
+    <section class="col-12" style="padding-left: 0; padding-right: 0;">
+      <div id="contacto-footer" class="row sifap-footer">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-6 col-md-12">
+              <div class="contact-section">
+                <h2>Contáctenos</h2>
+                <div class="form-container whatsapp-container">
+                  <div class="whatsapp-icon-circle">
+                    <svg width="34" height="34" viewBox="0 0 24 24" fill="#ffffff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.2-8.24 8.2zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.17.24-.64.8-.78.97-.14.17-.29.19-.53.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.86.84-.86 2.04 0 1.2.88 2.36 1 2.53.12.17 1.74 2.65 4.2 3.72.59.25 1.05.4 1.41.51.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.1-.23-.16-.48-.28z"/></svg>
+                  </div>
+                  <h3>Escríbenos por WhatsApp</h3>
+                  <p>Consultanos sobre productos, precios o cualquier otra duda.</p>
+                  <a class="whatsapp-btn" href="https://wa.me/5491131615681?text=%C2%A1Hola%2C%20equipo%20de%20SIFAP%21%20Vine%20desde%20su%20sitio%20web%20y%20me%20gustar%C3%ADa%20realizar%20una%20consulta%20general%20sobre%20sus%20servicios.%20%C2%BFMe%20podr%C3%ADan%20asesorar%3F%20Muchas%20gracias." target="_blank" rel="noopener">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="#ffffff"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.02h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.35c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.2-8.24 8.2z"/></svg>
+                    Escribir por WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+            
+            <div class="col-lg-6 col-md-12 contact-info-container">
+              <div class="contact-section">
+                <div class="info-box d-flex align-items-start">
+                  <i class="fas fa-envelope-open-text" style="margin-right:10px;"></i>
+                  <div>
+                    <h2>Contacto</h2>
+                    <p>ventas@sifap.com.ar<br>
+                      +5491131615681<br>
+                      Líneas Rotativas</p>
+                  </div>
+                </div>
+                
+                <div class="info-box d-flex align-items-start">
+                  <i class="fas fa-map-marker-alt" style="margin-right:10px;"></i>
+                  <div>
+                    <h2>Dirección</h2>
+                    <p>Mendoza 4840 (C1431CIH)<br>Ciudad Autónoma de Buenos Aires. - Argentina.</p>
+                  </div>
+                </div>
+                
+                <div class="info-box d-flex align-items-start">
+                  <i class="fas fa-clock" style="margin-right:10px;"></i>
+                  <div>
+                    <h2>Horario</h2>
+                    <p>Lunes a Viernes<br>
+                      9:00 a 16:30hs</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-12 copyright">
+              © 2025 Sifap | Todos los derechos reservados
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bootstrap core JavaScript
+    ================================================== -->
+    <!-- Placed at the end of the document so the pages load faster -->
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script>window.jQuery || document.write('<script src="js/vendor/jquery-slim.min.js"><\/script>')</script>
+    <script src="js/vendor/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <!-- Just to make our placeholder images work. Don't actually copy the next line! -->
+    <script src="js/vendor/holder.min.js"></script>
+  </body>
+</html>
