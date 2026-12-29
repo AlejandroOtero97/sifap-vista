@@ -253,7 +253,7 @@
 <script src="js/revista.js"></script>
 <script src="js/taller-logo.js"></script>
 <script src="js/taller.js"></script>
-<script src="js/app.js"></script>
+<script src="js/app.js?v=2"></script>
 <script src="js/videos.js"></script>
 <script src="js/empresa.js"></script>
 </body>
