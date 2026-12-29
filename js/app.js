@@ -164,7 +164,7 @@ function ficha(p) {
 /* ---------- Rutas ---------- */
 function presets(h) {
   const r = RUBROS.find(x => x.ruta === h); if (r) return { r: r.id };
-  if (h === 'productos') return {};
+  if (h === 'productos') return { orden: 'nuevo' };
   if (h === 'nuevos') return { nu: true, orden: 'nuevo' };
   if (h === 'destacados') return { de: true };
   if (h.startsWith('color-') && Object.hasOwn(COL, h.slice(6))) return { c: [h.slice(6)] };
@@ -214,12 +214,12 @@ try { $('#aviso').hidden = localStorage.aviso === 'dic26'; } catch {}
 
 /* ---------- Menú con desplegables ---------- */
 const famDe = id => { const m = {}; for (const p of TODOS) if (p.r.includes(id)) m[p.f] = (m[p.f] || 0) + 1; return Object.keys(m).filter(f => m[f] > 2).sort((a, b) => m[b] - m[a]).slice(0, 12).sort((a, b) => a.localeCompare(b, 'es')); };
-$('#menu').innerHTML = `<div class="g"><a href="#nuevos">Novedades</a></div>` + RUBROS.map(r => `<div class="g"><a href="#${r.ruta}">${r.n}</a><button class="ico" aria-label="Ver tipos de ${r.n.toLowerCase()}" aria-expanded="false"><svg><use href="#i-abajo"/></svg></button><div class="panel"><div><p>${r.n}</p><ul>${famDe(r.id).map(f => `<li><a href="#familia-${slug(f)}">${f}</a></li>`).join('')}</ul><a class="todo" href="#${r.ruta}">Ver todo ${r.n.toLowerCase()}</a></div><img src="img/marca/${r.img}.webp" alt="" loading="lazy" style="object-position:${r.pos}"></div></div>`).join('')
+$('#menu').innerHTML = `<div class="g"><a href="#productos">Productos</a></div>` + RUBROS.map(r => `<div class="g"><a href="#${r.ruta}">${r.n}</a><button class="ico" aria-label="Ver tipos de ${r.n.toLowerCase()}" aria-expanded="false"><svg><use href="#i-abajo"/></svg></button><div class="panel"><div><p>${r.n}</p><ul>${famDe(r.id).map(f => `<li><a href="#familia-${slug(f)}">${f}</a></li>`).join('')}</ul><a class="todo" href="#${r.ruta}">Ver todo ${r.n.toLowerCase()}</a></div><img src="img/marca/${r.img}.webp" alt="" loading="lazy" style="object-position:${r.pos}"></div></div>`).join('')
   + `<div class="g"><a href="#catalogos">Catálogos</a></div><div class="g oro"><a href="#taller">El taller<i class="globo">Nuevo</i><span class="estrellas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></a></div><div class="g"><a href="#empresa">Empresa</a></div><div class="g solo"><a href="https://clientes.sifap.com.ar/" target="_blank" rel="noopener">Portal clientes</a></div><div class="g solo"><div class="redes" data-redes></div></div>`;
 // Redes: van arriba, en el menú del celular y en el pie
 const REDES = [['Facebook', 'https://www.facebook.com/SifapArgentina'], ['YouTube', 'https://www.youtube.com/channel/UCmLhmV9EVlHPyrdpNQeRlSA'], ['Instagram', 'https://www.instagram.com/sifap.argentina/'], ['TikTok', 'https://www.tiktok.com/@sifapargentina']];
 $$('[data-redes]').forEach(e => e.innerHTML = REDES.map(([n, u]) => `<a class="${n.toLowerCase()}" href="${u}" target="_blank" rel="noopener" aria-label="${n}" title="${n}"><svg><use href="#i-${n.toLowerCase()}"/></svg><span>${n}</span></a>`).join(''));
-$('#menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const a = b.parentElement.classList.toggle('ver'); b.setAttribute('aria-expanded', a); } if (e.target.closest('a')) { cerrarMenu(); $('#menu').classList.add('cerrado'); setTimeout(() => $('#menu').classList.remove('cerrado'), 500); } });
+$('#menu').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { const a = b.parentElement.classList.toggle('ver'); b.setAttribute('aria-expanded', a); } const a = e.target.closest('a'); if (a) { if (a.hash === '#productos') { rutaCat = ''; if (location.hash === '#productos') { e.preventDefault(); ir(); } } cerrarMenu(); $('#menu').classList.add('cerrado'); setTimeout(() => $('#menu').classList.remove('cerrado'), 500); } });
 
 /* ---------- Portada ---------- */
 // Carrusel: los últimos productos subidos, del más nuevo al más viejo.
